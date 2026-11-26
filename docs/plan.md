@@ -2,7 +2,7 @@
 
 an interactive, synthetic radar-like sensor and tracking sandbox. users watch moving targets, see noisy or missing measurements, and compare raw detections with estimated trajectories. the simulation and the tracking run in C++20, compiled to WebAssembly for the browser and natively for tests and benchmarks, with no server. it is planned for `signal.eigenomar.com`.
 
-nothing is built yet. this plan holds the bootstrap (B1), the MVP (M1–M5) phase 2 (L1–L5), the adoption of the ecosystem's standards (DOC1, SCM1), and the shared decisions they rely on. the signal lab is the second of three C++ labs, after `pathfinding_playground` and before `gravity_engine`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
+nothing is built yet. this plan holds the bootstrap (B3), the MVP (M12–M16) phase 2 (L20–L24), the adoption of the ecosystem's standards (DOC9, SCM9), and the shared decisions they rely on. the signal lab is the second of three C++ labs, after `pathfinding_playground` and before `gravity_engine`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
 
 ## how this plan works
 
@@ -53,35 +53,35 @@ the three C++ labs share their constraints, stack, architecture and definition o
 - **the architecture:** a React and TypeScript UI, over a typed Wasm adapter (input validation and conversion, batched snapshots or events, the module's lifecycle and errors), over a WebAssembly module of the C++20 engine, which a native test and benchmark executable also builds.
 - **the layout:** the suggested one, with `cpp/` (include, src, bindings, tests), `web/`, `benchmarks/`, `docs/`, `CMakeLists.txt`, `CMakePresets.json`, `wrangler.jsonc` and `.github/workflows/` beside `CLAUDE.md`, `project.yaml`, `README.md`, `LICENSE` and `.gitattributes`.
 - **no shared library yet:** common code is extracted only once at least two labs need it.
-- **done:** each public release meets SD3's definition of done, which [M5](#m5)'s done-when cites.
+- **done:** each public release meets SD3's definition of done, which [M16](#m16)'s done-when cites.
 
-every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda with its two colors swapped, a light-blue tile and a near-black lambda: shared decision SD5. [B1](#b1)'s shell takes it, so the lab is never deployed without it.
+every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda with its two colors swapped, a light-blue tile and a near-black lambda: shared decision SD5. [B3](#b3)'s shell takes it, so the lab is never deployed without it.
 
 ## index
 
 | ticket | title | size | needs | status |
 | --- | --- | --- | --- | --- |
-| [B1](#b1) | bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions | l | none | todo |
-| [M1](#m1) | simulation clock, target dynamics and seeded sensor model | m | B1 | todo |
-| [M2](#m2) | single-target Kalman filter, with tests, uncertainty and diagnostics | m | M1 | todo |
-| [M3](#m3) | multi-target extension and simple association | m | M2 | todo |
-| [M4](#m4) | scene, tracks and plots UI, presets and parameter explanations | l | M3 | todo |
-| [M5](#m5) | release: validation, performance measurements, deployment and README | m | M4 | todo |
-| [L1](#l1) | synthetic range-Doppler signals and an FFT visualization | l | M5 | todo |
-| [L2](#l2) | detection pipeline with thresholding or CFAR, feeding the tracker | m | L1 | todo |
-| [L3](#l3) | extended or unscented Kalman filtering for nonlinear sensors | m | M5 | todo |
-| [L4](#l4) | more capable association and multi-object tracking | tbd | M5 | todo |
-| [L5](#l5) | controlled benchmarks: accuracy, clutter resilience and computational cost | m | M5 | todo |
-| [DOC1](#doc1) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
-| [SCM1](#scm1) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
+| [B3](#b3) | bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions | l | none | todo |
+| [M12](#m12) | simulation clock, target dynamics and seeded sensor model | m | B3 | todo |
+| [M13](#m13) | single-target Kalman filter, with tests, uncertainty and diagnostics | m | M12 | todo |
+| [M14](#m14) | multi-target extension and simple association | m | M13 | todo |
+| [M15](#m15) | scene, tracks and plots UI, presets and parameter explanations | l | M14 | todo |
+| [M16](#m16) | release: validation, performance measurements, deployment and README | m | M15 | todo |
+| [L20](#l20) | synthetic range-Doppler signals and an FFT visualization | l | M16 | todo |
+| [L21](#l21) | detection pipeline with thresholding or CFAR, feeding the tracker | m | L20 | todo |
+| [L22](#l22) | extended or unscented Kalman filtering for nonlinear sensors | m | M16 | todo |
+| [L23](#l23) | more capable association and multi-object tracking | tbd | M16 | todo |
+| [L24](#l24) | controlled benchmarks: accuracy, clutter resilience and computational cost | m | M16 | todo |
+| [DOC9](#doc9) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
+| [SCM9](#scm9) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
 
 ## bootstrap
 
 the builds, checks and deploy every later ticket uses, set up once in this repository. the pathfinding playground's bootstrap, `pathfinding_playground` B1, works out the approach for all three labs: this ticket reuses that approach and the lessons in its result, not its code, so nothing here depends on that repository.
 
-<a id="b1"></a>
+<a id="b3"></a>
 
-### B1 · bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions
+### B3 · bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions
 
 - **do:** the checklist below, following `pathfinding_playground` B1's approach. this ticket adds the repository's first code, its CI and its deploy.
   - **portability:** `CMakePresets.json` has native presets for Windows (MSVC or clang-cl) and Linux (GCC or Clang), and a WebAssembly preset through Emscripten. Emscripten comes from `emsdk`, which runs on Windows natively. no build step exists only as a `.sh` or `.ps1` script, and nothing needs WSL. CI runs the native tests, with sanitizers, and the WebAssembly build on `ubuntu-latest`.
@@ -102,7 +102,7 @@ the builds, checks and deploy every later ticket uses, set up once in this repos
 
 ## MVP
 
-stage 2 of the labs' workflow: one polished, bounded release at `signal.eigenomar.com`. the simulation, the filter and their tests come before the interface, so M1–M3 come before M4. the MVP's acceptance criteria are spread over M1–M5's done-whens, each in the ticket that delivers it, and M5 releases the MVP once they all hold.
+stage 2 of the labs' workflow: one polished, bounded release at `signal.eigenomar.com`. the simulation, the filter and their tests come before the interface, so M12–M14 come before M15. the MVP's acceptance criteria are spread over M12–M16's done-whens, each in the ticket that delivers it, and M16 releases the MVP once they all hold.
 
 **scope:**
 
@@ -139,24 +139,24 @@ track state and uncertainty
 error metrics / snapshots
 ```
 
-<a id="m1"></a>
+<a id="m12"></a>
 
-### M1 · simulation clock, target dynamics and seeded sensor model
+### M12 · simulation clock, target dynamics and seeded sensor model
 
 - **do:** the simulation clock, advancing in fixed steps of a sampling time `dt` and decoupled from any frame rate; the 2D world of moving targets, each with a configurable position and velocity under the constant-velocity motion model; and the sensor measurement generator, which makes detections directly from the ground-truth positions, with seeded position noise, a detection probability, a false-alarm/clutter level and a configurable update rate. every parameter has an explicit unit, such as meters and seconds.
-- **needs:** B1.
+- **needs:** B3.
 - **done when:**
   - with zero noise, a detection probability of 1 and no clutter, a target's measurements follow its straight-line ground truth exactly, and a test checks it.
   - the same seed and configuration produce identical measurements, clutter included, and a test checks it.
   - over a long seeded run, the share of missed detections, the spread of the position noise and the amount of clutter match their configured values within a tolerance the test states.
   - each parameter's unit is documented in the engine's interface, and an invalid value, such as a negative noise, a probability outside 0 to 1, a `dt` that isn't positive, or a target count over its cap, is rejected with an error.
 
-<a id="m2"></a>
+<a id="m13"></a>
 
-### M2 · single-target Kalman filter, with tests, uncertainty and diagnostics
+### M13 · single-target Kalman filter, with tests, uncertainty and diagnostics
 
-- **do:** the constant-velocity linear Kalman filter for one target, with state `[x, y, vx, vy]` and measurements `[x, y]`, its motion and observation models, and its process covariance `Q` and measurement covariance `R`, all in M1's units. a missed measurement runs a prediction-only step. the covariance update is numerically careful, using the Joseph form where needed. the track's state and uncertainty, with the uncertainty ellipse its covariance gives, and clearly defined error measures against the synthetic ground truth. whether Eigen meaningfully simplifies the matrix operations is decided here, under shared decision SD3.
-- **needs:** M1.
+- **do:** the constant-velocity linear Kalman filter for one target, with state `[x, y, vx, vy]` and measurements `[x, y]`, its motion and observation models, and its process covariance `Q` and measurement covariance `R`, all in M12's units. a missed measurement runs a prediction-only step. the covariance update is numerically careful, using the Joseph form where needed. the track's state and uncertainty, with the uncertainty ellipse its covariance gives, and clearly defined error measures against the synthetic ground truth. whether Eigen meaningfully simplifies the matrix operations is decided here, under shared decision SD3.
+- **needs:** M12.
 - **done when:**
   - prediction and update match independently computed reference cases within a tolerance the test states.
   - over long runs under reasonable parameters, the covariance stays symmetric and positive semi-definite and the state stays finite, and tests check it.
@@ -165,24 +165,24 @@ error metrics / snapshots
   - each error measure is defined in the engine's documentation and tested on a known case.
   - the result records whether Eigen is used, and why.
 
-<a id="m3"></a>
+<a id="m14"></a>
 
-### M3 · multi-target extension and simple association
+### M14 · multi-target extension and simple association
 
 - **do:** several targets, each with its track, and the simple, explicitly documented nearest-neighbor association of measurements to tracks. tracks are created and deleted visibly, or the MVP is simplified to known tracks, and the result records which. each step's association records where it was ambiguous and where an identity swapped, so nothing is hidden. each step yields a rendering-neutral snapshot: ground truth, detections, tracks with their covariance, associations with their ambiguities, and the error measures.
-- **needs:** M2.
+- **needs:** M13.
 - **done when:**
   - with several targets and clutter, the same seed and configuration produce identical measurements, associations and tracks, and a test checks it.
   - well-separated targets under moderate noise each keep their own track, and a test checks it.
   - on a crossing-targets scenario, the snapshots mark the ambiguous steps and any identity swap, and a test checks it.
   - the rules for creating and deleting tracks are documented and tested, or the known-track simplification is documented.
 
-<a id="m4"></a>
+<a id="m15"></a>
 
-### M4 · scene, tracks and plots UI, presets and parameter explanations
+### M15 · scene, tracks and plots UI, presets and parameter explanations
 
-- **do:** the MVP's scope in the app, on B1's shell: the 2D scene, with toggles for the ground-truth trajectories, the sensor detections and the estimated tracks; the covariance as uncertainty ellipses; the measurement and estimation error plots; the presets, clean measurements, heavy noise, missed detections and crossing targets, each with its seed, and optionally a single-target tutorial preset; the controls, play, pause, step, reset, update frequency, process noise and measurement noise, beside the sensor's and targets' parameters; and an explanation of each parameter, with its unit. the engine's Embind interface hands the app M3's snapshots in batches, through B1's typed adapter.
-- **needs:** M3.
+- **do:** the MVP's scope in the app, on B3's shell: the 2D scene, with toggles for the ground-truth trajectories, the sensor detections and the estimated tracks; the covariance as uncertainty ellipses; the measurement and estimation error plots; the presets, clean measurements, heavy noise, missed detections and crossing targets, each with its seed, and optionally a single-target tutorial preset; the controls, play, pause, step, reset, update frequency, process noise and measurement noise, beside the sensor's and targets' parameters; and an explanation of each parameter, with its unit. the engine's Embind interface hands the app M14's snapshots in batches, through B3's typed adapter.
+- **needs:** M14.
 - **done when:**
   - each preset loads with its seed, play, pause, step and reset work on it, and reset returns it to its starting state.
   - the toggles show and hide the ground truth, the detections and the tracks, each drawn so the three are told apart.
@@ -192,12 +192,12 @@ error metrics / snapshots
   - snapshots cross the Wasm boundary in batches, never one call per target or detection, the native and WebAssembly builds pass the same correctness fixtures, and invalid input comes back through the adapter as a typed error, not a crash.
   - the footer's `eigenomar.com` button opens `https://eigenomar.com` in a new tab, so a configured scene survives.
 
-<a id="m5"></a>
+<a id="m16"></a>
 
-### M5 · release: validation, performance measurements, deployment and README
+### M16 · release: validation, performance measurements, deployment and README
 
-- **do:** the MVP's validation on the deployed build, its performance measurements, an accessibility pass, the app's tests, the MVP's deployment at `signal.eigenomar.com` through B1's pipeline, and the README.
-- **needs:** M4.
+- **do:** the MVP's validation on the deployed build, its performance measurements, an accessibility pass, the app's tests, the MVP's deployment at `signal.eigenomar.com` through B3's pipeline, and the README.
+- **needs:** M15.
 - **done when:**
   - shared decision SD3's definition of done for each public release holds for everything this repository delivers. its items that other repositories deliver once the demo is live, the site's software entry among them, follow this ticket.
   - the deployed demo, the public README and the source link work without a backend.
@@ -206,74 +206,75 @@ error metrics / snapshots
   - the README, or a document it links, states the units, the motion and observation models, `Q` and `R`, the assumptions and limitations, how ground truth, detections and estimates differ, and that this is a teaching simulation, not a validated radar product or operational tracking software.
   - every control works by keyboard, the layout has a working mobile fallback, and a reduced-motion preference stops nonessential animation.
   - Vitest covers the app's logic and a Playwright smoke test the deployed build, both in CI.
-  - M1–M4's done-whens hold on the deployed build.
+  - M12–M15's done-whens hold on the deployed build.
 
 ## phase 2
 
-not MVP. it starts once the MVP is released ([M5](#m5)): the MVP begins with documented synthetic detections and tracking, and signal processing comes here, later. each ticket uses the MVP's simulation, tracker, snapshots and error measures where it can.
+not MVP. it starts once the MVP is released ([M16](#m16)): the MVP begins with documented synthetic detections and tracking, and signal processing comes here, later. each ticket uses the MVP's simulation, tracker, snapshots and error measures where it can.
 
-<a id="l1"></a>
+<a id="l20"></a>
 
-### L1 · synthetic range-Doppler signals and an FFT visualization
+### L20 · synthetic range-Doppler signals and an FFT visualization
 
 - **do:** synthetic **range-Doppler** or 1D/2D signal generation and an FFT visualization.
-- **needs:** M5.
+- **needs:** M16.
 - **done when:** the same seed generates the same signal, a target at a known range and velocity peaks where expected in the spectrum, and tests check both. the app shows the spectrum and says the signal is synthetic.
 
-<a id="l2"></a>
+<a id="l21"></a>
 
-### L2 · detection pipeline with thresholding or CFAR, feeding the tracker
+### L21 · detection pipeline with thresholding or CFAR, feeding the tracker
 
-- **do:** a documented detection pipeline with thresholding or **CFAR** on L1's signals, and its detections connected to the tracking stage.
-- **needs:** L1.
+- **do:** a documented detection pipeline with thresholding or **CFAR** on L20's signals, and its detections connected to the tracking stage.
+- **needs:** L20.
 - **done when:** tests check that the detector finds a target at its known cell and that its false-alarm rate on noise alone is within a tolerance the test states. its detections feed the MVP's tracker, and the app documents the pipeline and its parameters.
 
-<a id="l3"></a>
+<a id="l22"></a>
 
-### L3 · extended or unscented Kalman filtering for nonlinear sensors
+### L22 · extended or unscented Kalman filtering for nonlinear sensors
 
 - **do:** extended or unscented Kalman filtering for nonlinear sensors.
-- **needs:** M5.
+- **needs:** M16.
 - **done when:** on a nonlinear sensor model, the filter matches reference cases within a stated tolerance and its covariance stays symmetric and positive semi-definite, and tests check both. the app runs it beside the linear filter on the same seed and explains the difference.
 
-<a id="l4"></a>
+<a id="l23"></a>
 
-### L4 · more capable association and multi-object tracking
+### L23 · more capable association and multi-object tracking
 
 - **do:** more capable track association and multi-object tracking methods than nearest-neighbor.
-- **needs:** M5.
+- **needs:** M16.
 - **done when:** each method runs beside nearest-neighbor on the crossing-targets scenario with the same seed, tests compare their identity swaps and errors against the ground truth, and the app shows the comparison and states each method's assumptions and limits.
 
-<a id="l5"></a>
+<a id="l24"></a>
 
-### L5 · controlled benchmarks: accuracy, clutter resilience and computational cost
+### L24 · controlled benchmarks: accuracy, clutter resilience and computational cost
 
 - **do:** controlled benchmarks of accuracy, clutter resilience, and computational cost.
-- **needs:** M5.
+- **needs:** M16.
 - **done when:** the benchmarks run from the repository with fixed seeds and documented conditions, measure the error against the ground truth across clutter levels and the engine's step time natively and in WebAssembly, and their published results name the hardware, browser and conditions, without presenting them as objective sensor accuracy.
 
 ## ecosystem standards
 
-the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC1 and SCM1 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B1, and B1 needs neither.
+the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC9 and SCM9 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B3, and B3 needs neither.
 
-<a id="doc1"></a>
+<a id="doc9"></a>
 
-### DOC1 · the lab's documents
+### DOC9 · the lab's documents
 
-- **do:** write this lab's product vision, architecture, design, testing strategy, and verification and validation (V&V) documents, in the shape the ecosystem's document standard sets. where a file or section already covers one, name it rather than copy it. today the vision is this plan's opening, the architecture and the stack are shared decision SD3's outcomes under [shared decisions](#shared-decisions), the MVP's scope and constraints are under [MVP](#mvp), and [M5](#m5)'s done-when holds the release's checks. `CLAUDE.md` asks B1 to record the layout in `docs/architecture.md` or `CLAUDE.md`, so whichever lands second gives that document its place among the five. written before B1, the documents describe the planned lab, and B1 and the MVP keep them true.
+- **do:** write this lab's product vision, architecture, design, testing strategy, and verification and validation (V&V) documents, in the shape the ecosystem's document standard sets. where a file or section already covers one, name it rather than copy it. today the vision is this plan's opening, the architecture and the stack are shared decision SD3's outcomes under [shared decisions](#shared-decisions), the MVP's scope and constraints are under [MVP](#mvp), and [M16](#m16)'s done-when holds the release's checks. `CLAUDE.md` asks B3 to record the layout in `docs/architecture.md` or `CLAUDE.md`, so whichever lands second gives that document its place among the five. written before B3, the documents describe the planned lab, and B3 and the MVP keep them true.
 - **needs:** the ecosystem's document standard (`meta-eigenomar` ST1).
 - **done when:** each of the five documents exists, or names the file or section that holds it, and follows the standard's outline. `project.yaml` names them under the standard's keys, and the ecosystem's validator passes. nothing in them is confidential, since this repository is public.
 
-<a id="scm1"></a>
+<a id="scm9"></a>
 
-### SCM1 · the ecosystem's SCM strategy
+### SCM9 · the ecosystem's SCM strategy
 
-- **do:** adopt the ecosystem's SCM strategy through its adoption checklist: CI, branching, protection of `main`, versioning and releases, the health report and dependency updates. [B1](#b1) plans CI on GitHub Actions and a deploy on every merge to `main`. if the strategy is ready before B1 starts, B1 follows it and this ticket checks the rest. otherwise this ticket brings B1's workflows in line.
+- **do:** adopt the ecosystem's SCM strategy through its adoption checklist: CI, branching, protection of `main`, versioning and releases, the health report and dependency updates. [B3](#b3) plans CI on GitHub Actions and a deploy on every merge to `main`. if the strategy is ready before B3 starts, B3 follows it and this ticket checks the rest. otherwise this ticket brings B3's workflows in line.
 - **needs:** the ecosystem's SCM strategy (`meta-eigenomar` ST2).
 - **done when:** every item on the checklist is applied here, or recorded here as an exception the strategy allows, with its reason. `project.yaml`'s `delivery` and `CLAUDE.md` say what runs, any workflow passes on `main`, and the ecosystem's validator passes.
 
 ## log
 
+- 2026-11-26 · plan · renamed, since the ecosystem's lanes are numbered across its repositories: B3 from `B1`, M12–M16 from `M1`–`M5`, L20–L24 from `L1`–`L5`, DOC9 from `DOC1` and SCM9 from `SCM1`. their anchors, headings, index rows and issues changed with them, and the log keeps the ids it was written with.
 - 2026-11-20 · B1 · added the ecosystem's tab icon (shared decision SD5) to B1's checklist, at the owner's request, rather than a ticket of its own: the shell B1 builds is the first page the lab deploys. B1's size is unchanged.
 - 2026-11-18 · plan · added DOC1 and SCM1, in two new lanes, at the owner's request: this repository's adoption of the ecosystem's document standard and SCM strategy, which are designed in `meta-eigenomar`. each needs its standard, so its issue waits in the backlog.
 - 2026-11-14 · plan · created by the ecosystem setup session, from the three C++ labs' shared plan, where this lab's part is now a link here. the bootstrap that the labs' plan has this lab reuse from the pathfinding playground became B1, after `pathfinding_playground` B1 as a planning dependency. its section became the MVP's scope and constraints, with stage 2's five steps as M1–M5, and its phase 2 L1–L5, in the same order. the MVP's seven acceptance criteria are in M1–M5's done-whens. the shared constraints and the definition of done are shared decision SD3, cited by its id. `project.yaml` validates, with no CI, releases or deployment until B1, `CLAUDE.md` imports the ecosystem's shared rules, and `.gitattributes` holds `* text=auto eol=lf`. nothing else in the repository changed.

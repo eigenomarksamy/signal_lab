@@ -12,7 +12,7 @@ status: active
 tags: [c++, webassembly, kalman-filter, target-tracking]
 
 links:
-  deployment: null                 # not deployed yet; planned for signal.eigenomar.com, which B1 sets (docs/plan.md)
+  deployment: null                 # not deployed yet; planned for signal.eigenomar.com, which B3 sets (docs/plan.md)
 
 documents:
   plan: docs/plan.md
@@ -21,9 +21,9 @@ documents:
   decisions: null
 
 delivery:
-  ci: none                         # B1 adds CI on GitHub Actions
+  ci: none                         # B3 adds CI on GitHub Actions
   releases: none
-  deployment: none                 # B1 adds the deploy to Cloudflare, with deploys_on: merge
+  deployment: none                 # B3 adds the deploy to Cloudflare, with deploys_on: merge
 
 artifacts:
   diagrams: null
