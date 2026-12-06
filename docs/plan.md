@@ -95,6 +95,7 @@ the builds, checks and deploy every later ticket uses, set up once in this repos
   - [ ] that library compiles with Emscripten, and TypeScript calls a simple function it exports.
   - [ ] a stable typed adapter handles Wasm initialization, errors and data transfer.
   - [ ] linting and formatting, native sanitizers and CI checks are configured.
+  - [ ] CI runs on every push and on every pull request to `main`, and its jobs are `main`'s required checks, added on 2026-12-06 at the owner's request: `main` accepts outside changes only through a pull request, so its checks must run the tests.
   - [ ] it builds natively on Windows and in CI on Linux, with Emscripten from `emsdk` on both, and the native tests pass on Windows started from `c:\` as well as from `C:\`.
   - [ ] a minimal Vite and React shell has a canvas, basic controls and an about/source panel.
   - [ ] the shell's tab shows the ecosystem's icon (shared decision SD5), served from the app's own assets, in a light and a dark browser theme.
@@ -296,6 +297,7 @@ a third standard, `meta-eigenomar` ST3, makes GitHub's issues the home of every 
 
 ## log
 
+- 2026-12-06 · B3 · added a done-when line, at the owner's request: CI runs on every push and on every pull request to `main`, and its jobs are `main`'s required checks, since `main` accepts outside changes only through a pull request. B3's size is unchanged.
 - 2026-12-06 · plan · added L32, from the owner's idea: "links between the modern C++ labs (`pathfinding_playground`, `signal_lab`, `gravity_engine`) and `modern_cpp_course`: a lesson can point to a lab that applies it, and a lab's documentation to the lessons behind its C++." it links the lessons behind the engine's C++ once the MVP is released, by the course's stable lesson addresses (`modern_cpp_course` S7), and the course links back from them (`modern_cpp_course` S8). it needs M16 and S7, so its issue, #15, waits as `blocked`.
 - 2026-11-27 · plan · added MIG9, in a new lane, at the owner's request: this repository's cutover to GitHub as the home of its backlog, the ecosystem's standard `meta-eigenomar` ST3, whose decisions were made that day. it needs ST3, so its issue waits as `blocked`.
 - 2026-11-26 · plan · renamed, since the ecosystem's lanes are numbered across its repositories: B3 from `B1`, M12–M16 from `M1`–`M5`, L20–L24 from `L1`–`L5`, DOC9 from `DOC1` and SCM9 from `SCM1`. their anchors, headings, index rows and issues changed with them, and the log keeps the ids it was written with.
