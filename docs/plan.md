@@ -2,7 +2,7 @@
 
 an interactive, synthetic radar-like sensor and tracking sandbox. users watch moving targets, see noisy or missing measurements, and compare raw detections with estimated trajectories. the simulation and the tracking run in C++20, compiled to WebAssembly for the browser and natively for tests and benchmarks, with no server. it is planned for `signal.eigenomar.com`.
 
-nothing is built yet. this plan holds the bootstrap (B3), the MVP (M12–M16) phase 2 (L20–L24), the adoption of the ecosystem's standards (DOC9, SCM9, MIG9), and the shared decisions they rely on. the signal lab is the second of three C++ labs, after `pathfinding_playground` and before `gravity_engine`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
+nothing is built yet. this plan holds the bootstrap (B3), the MVP (M12–M16) phase 2 (L20–L24 and L32), the adoption of the ecosystem's standards (DOC9, SCM9, MIG9), and the shared decisions they rely on. the signal lab is the second of three C++ labs, after `pathfinding_playground` and before `gravity_engine`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
 
 ## how this plan works
 
@@ -73,6 +73,7 @@ every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda wi
 | [L22](#l22) | extended or unscented Kalman filtering for nonlinear sensors | m | M16 | todo |
 | [L23](#l23) | more capable association and multi-object tracking | tbd | M16 | todo |
 | [L24](#l24) | controlled benchmarks: accuracy, clutter resilience and computational cost | m | M16 | todo |
+| [L32](#l32) | the lessons behind the lab's C++ | s | M16, `modern_cpp_course` S7 | todo |
 | [DOC9](#doc9) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
 | [SCM9](#scm9) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
 | [MIG9](#mig9) | the backlog moves into GitHub issues | xs | `meta-eigenomar` ST3 | todo |
@@ -254,6 +255,15 @@ not MVP. it starts once the MVP is released ([M16](#m16)): the MVP begins with d
 - **needs:** M16.
 - **done when:** the benchmarks run from the repository with fixed seeds and documented conditions, measure the error against the ground truth across clutter levels and the engine's step time natively and in WebAssembly, and their published results name the hardware, browser and conditions, without presenting them as objective sensor accuracy.
 
+<a id="l32"></a>
+
+### L32 · the lessons behind the lab's C++
+
+- **do:** link the lessons of the modern C++ course at `cpp.eigenomar.com` that explain the C++ this lab's engine is built with, such as RAII and ownership, `const` correctness and `std::span`, from the README and the app's about panel. pick a short list from the engine as released, each lesson with a line on where the lab uses it, and link each by its stable address, `https://cpp.eigenomar.com/lesson/<id>/`, which `modern_cpp_course` S7 adds. the course links back to the lab from those lessons in its own ticket, `modern_cpp_course` S8, which reads this ticket's result for the list.
+- **needs:** M16, and the course's stable lesson addresses, `modern_cpp_course` S7.
+- **done when:** the README and the about panel list the same lessons, each with its line, and each link opens its lesson at `cpp.eigenomar.com`. the result lists the lessons' ids. the app's checks pass, and CI passes on `main`.
+- **out of scope:** teaching C++ in the lab beyond its one-line notes.
+
 ## ecosystem standards
 
 the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC9 and SCM9 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B3, and B3 needs neither.
@@ -286,6 +296,7 @@ a third standard, `meta-eigenomar` ST3, makes GitHub's issues the home of every 
 
 ## log
 
+- 2026-12-06 · plan · added L32, from the owner's idea: "links between the modern C++ labs (`pathfinding_playground`, `signal_lab`, `gravity_engine`) and `modern_cpp_course`: a lesson can point to a lab that applies it, and a lab's documentation to the lessons behind its C++." it links the lessons behind the engine's C++ once the MVP is released, by the course's stable lesson addresses (`modern_cpp_course` S7), and the course links back from them (`modern_cpp_course` S8). it needs M16 and S7, so its issue, #15, waits as `blocked`.
 - 2026-11-27 · plan · added MIG9, in a new lane, at the owner's request: this repository's cutover to GitHub as the home of its backlog, the ecosystem's standard `meta-eigenomar` ST3, whose decisions were made that day. it needs ST3, so its issue waits as `blocked`.
 - 2026-11-26 · plan · renamed, since the ecosystem's lanes are numbered across its repositories: B3 from `B1`, M12–M16 from `M1`–`M5`, L20–L24 from `L1`–`L5`, DOC9 from `DOC1` and SCM9 from `SCM1`. their anchors, headings, index rows and issues changed with them, and the log keeps the ids it was written with.
 - 2026-11-20 · B1 · added the ecosystem's tab icon (shared decision SD5) to B1's checklist, at the owner's request, rather than a ticket of its own: the shell B1 builds is the first page the lab deploys. B1's size is unchanged.
